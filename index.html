@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#203d35"><meta name="description" content="무료 오프라인 체스 대국과 기보 학습"><title>모아체스 · MoaChess</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><span class="brandmark">♞</span><div><h1>모아체스</h1><small>MoaChess</small></div></div><div class="header-right"><span id="offline" role="status">준비 중</span><button id="install" hidden>설치</button><button id="help" aria-label="사용법">?</button></div></header>
+<main>
+<section class="play"><div class="toolbar"><div class="status"><span id="turnDot"></span><strong id="status" role="status">대국 준비</strong></div><button id="flip" title="보드 뒤집기">↻ 뒤집기</button></div>
+<div class="player" id="topPlayer"></div><div class="boardframe"><div id="board" aria-label="체스판"></div></div><div class="player" id="bottomPlayer"></div>
+<div class="boardcontrols"><button id="first" aria-label="처음 수">⏮︎</button><button id="prev" aria-label="이전 수">◀</button><button id="next" aria-label="다음 수">▶</button><button id="last" aria-label="마지막 수">⏭︎</button><button id="undo">무르기</button></div>
+<div class="message" id="notice" role="status" aria-live="polite"></div>
+</section>
+<aside>
+<section class="panel"><div class="paneltitle"><h2>대국 설정</h2><span class="version">v0.1</span></div>
+<div class="settings"><label>대국 방식<select id="mode"><option value="cpu">컴퓨터와 대국</option><option value="local">같은 기기에서 2인</option></select></label><label>내 진영<select id="side"><option value="w">백</option><option value="b">흑</option></select></label><label>컴퓨터 난이도<select id="level"><option value="0">1 · 입문</option><option value="1">2 · 초급</option><option value="2" selected>3 · 중급</option><option value="3">4 · 상급</option><option value="4">5 · 최강</option></select></label><label>보드 색상<select id="theme"><option value="sage">녹색</option><option value="wood">나무색</option><option value="blue">청회색</option></select></label></div><button class="primary" id="newGame">새 대국 시작</button><div class="actions"><button id="hint">추천 수 분석</button><button id="branch">수읽기 시작</button></div><div id="analysis" class="analysis" aria-live="polite">추천 수 분석으로 현재 국면을 살펴보세요.</div></section>
+<section class="panel movespanel"><div class="paneltitle"><h2>기보</h2><span id="moveCount">0수</span></div><div id="moves" class="moves" aria-label="착수 목록"></div><div id="branchline" class="analysis" hidden></div><div class="actions"><button id="save">PGN 저장</button><button id="load">PGN 열기</button><button id="fen">FEN 복사</button></div><input id="file" type="file" accept=".pgn,.txt" hidden><button id="copyPgn" class="wide">기보 복사</button></section>
+<section class="foot"><a href="https://github.com/tvam260-maker/MoaChess" target="_blank" rel="noopener">소스 및 라이선스</a><span>기기 내부 저장 · 가입 불필요</span></section>
+</aside></main>
+<dialog id="promotion"><h2>승격할 기물</h2><div id="promotionChoices"></div><button id="promotionCancel">취소</button></dialog>
+<dialog id="helpDialog"><h2>사용법</h2><p>기물을 선택한 뒤 표시된 칸을 누르면 이동합니다. 컴퓨터 대국에서는 내 차례에만 착수할 수 있습니다.</p><p>처음·이전·다음·마지막 단추는 복기용입니다. 수읽기 모드에서 가상 착수한 뒤 원래 대국으로 돌아갈 수 있습니다. 기보는 기기에 자동 저장되며 PGN으로 별도 백업할 수 있습니다.</p><p>난이도는 Stockfish의 Skill Level과 탐색 시간을 조절한 것입니다. 공식 Elo 등급은 아닙니다. 3회 반복·50수 조건은 청구 대신 자동 무승부로 처리합니다. 원격 대국과 정밀 실수 분석은 차후 버전입니다.</p><p>오프라인 준비 표시가 끝난 후 인터넷 없이 다시 열 수 있습니다. 브라우저 데이터 삭제 시 자동 저장과 캐시가 사라질 수 있습니다.</p><button id="closeHelp" class="primary">닫기</button></dialog>
+<script type="module" src="app.mjs"></script></body></html>
